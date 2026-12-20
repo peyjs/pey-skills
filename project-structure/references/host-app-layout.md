@@ -27,7 +27,7 @@ The canonical layout for a Bonyan-architecture **host app**: a project that asse
     ├── plugins/
     │   └── <vendor.name>/     — one folder per plugin, each laid out exactly like
     │                            references/standalone-package-layout.md (manifest.json, index.js,
-    │                            src/, tests/, docs/, its own README.md and CHANGELOG.md) — a plugin is
+    │                            lib/, tests/, docs/, its own README.md and CHANGELOG.md) — a plugin is
     │                            portable by design ("moves to another project unchanged"), so it carries
     │                            its own docs/README/changelog with it instead of sharing the host's root
     │                            ones. The one exception is LICENSE: a plugin living inside a host app's
@@ -39,7 +39,8 @@ The canonical layout for a Bonyan-architecture **host app**: a project that asse
     │   ├── assets/
     │   └── i18n/
     │                            (content is ui-implementation/SKILL.md's contract)
-    └── tests/                 — host-level / UI-level / integration tests not specific to one plugin
+    └── tests/                 — host-level / UI-level tests not specific to one plugin
+        └── integration/       — the real-Core, real-plugins system suite — see integration-testing/SKILL.md
 ```
 
 `node_modules/` sits at the repository root from a normal `npm install`; it is not pictured above because it is never part of the committed tree (always git-ignored) — see `SKILL.md`'s "Dependencies rule" for what must live in it.

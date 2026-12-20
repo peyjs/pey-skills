@@ -11,10 +11,14 @@ Decides **where things live** in a Bonyan-architecture repository — folder nam
 
 Before scaffolding or judging a structure, check what kind of repository this actually is (see below), and if it already has files, read its current layout before proposing anything. Never invent a folder name that isn't in this skill's references.
 
+## Scope
+
+This skill covers **host apps** and **plugin/adapter packages** — the two kinds of project this skill's user actually builds, repeatedly, across many different projects. It does **not** cover `pey-core` or `pey.webui`: each is a singular, separately-governed piece of the framework itself, already has its own established structure, and is never scaffolded fresh the way a host app or a plugin is. Leave them alone — do not propose moving their files or applying either reference layout to them.
+
 ## Step 1 — identify the project kind
 
 - **Host app**: a project that deploys an actual running application — has, or will have, `bootstrap.json`, `index.html`, several plugins, and a UI. Read `references/host-app-layout.md`.
-- **Standalone package**: the repository itself IS one plugin, one adapter, the core (`pey-core`), or the UI kit (`pey.webui`) — consumed by host apps, not a running application on its own. Read `references/standalone-package-layout.md`.
+- **Plugin/adapter package**: the repository itself IS one plugin or one adapter — consumed by host apps, not a running application on its own. Read `references/standalone-package-layout.md`.
 
 If the task doesn't make this clear, ask rather than guess.
 
