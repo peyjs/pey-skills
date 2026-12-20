@@ -19,7 +19,7 @@ This file is the entry point to the project's UI Map. The UI Map is split across
 - Added/removed/renamed a component or page → `component-index.md`.
 - Changed what the Entry Point requests or does at boot/shutdown → `entry-point.md`.
 - Added a new design token, a new shared-state key, or changed what the base class provides → `shared-infrastructure.md`.
-- Made a UX/product call that shaped how something in the UI works, especially if it wasn't the "obvious" choice → `decisions.md`.
+- Made a UX/product call that passes all three of `decisions.md`'s own criteria (not the obvious default, genuinely could have gone another way with real risk of being silently reverted later, and affects more than one component or sets a pattern) → `decisions.md`. This is the highest bar in this list — most implementation choices, even ones with some product judgment behind them, do not reach it and should not be logged.
 - Built or changed a flow spanning more than one page → `user-flows.md`.
 
 If a change touches more than one of these, update all the relevant files in the same pass — don't leave one out because the task felt like it was "mainly" about a different file.

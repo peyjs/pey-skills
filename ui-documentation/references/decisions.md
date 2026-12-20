@@ -4,10 +4,16 @@ Covers: *why* a product or UX decision about the UI was made — not what the UI
 
 ## When to Add an Entry
 
-Add an entry whenever a decision was made that:
-- wasn't the "obvious" default (e.g. choosing to show a confirmation dialog before a destructive action, choosing to hide a feature behind a flag, choosing a specific empty-state message over a generic one),
-- could reasonably have gone another way, and a future session might otherwise "fix" it back to the more obvious option without knowing it was already considered and rejected,
-- affects more than one component, or shapes a pattern other components are expected to follow.
+**Default to not adding one.** This file is for the rare decision, not the routine one — most finished UI work, including most individual choices made while implementing it, should close without an entry here.
+
+Add an entry only when **all three** of these hold at once:
+1. It wasn't the "obvious" default.
+2. It could reasonably have gone another way, and a future session might otherwise "fix" it back to the more obvious option without knowing it was already considered and rejected.
+3. It affects more than one component, or shapes a pattern other components are expected to follow.
+
+**Examples that qualify:** showing a confirmation dialog before a destructive action (sets a pattern every future destructive action must follow); hiding an entire feature behind a flag (future sessions could easily "clean it up" by removing the flag); choosing to split a long form across three pages instead of one (shapes how every future multi-step form in this project is expected to work).
+
+**Examples that do NOT qualify, even though a choice was made:** the exact wording of one component's empty-state message (local to one component, no reuse risk); which spacing token or icon to use (covered by existing design tokens, not a product decision); a one-off validation message for a single field; a component-local default value. When in doubt, the question to ask is: *if a future session changed this without reading this file, would anything beyond this one component actually break or regress?* If the honest answer is no, don't log it.
 
 Don't log routine technical choices already covered by `bonyan-ui`'s fixed conventions (e.g. "we used Shadow DOM" — that's just following the architecture, not a project decision) or by `shared-infrastructure.md` (a token or key's existence, which is a fact, not a decision needing justification).
 
