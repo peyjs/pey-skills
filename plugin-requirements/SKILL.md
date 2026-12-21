@@ -7,7 +7,7 @@ description: Use when writing or reviewing the requirements document of a Bonyan
 
 `docs/requirements.md` lives inside the plugin's own folder, is written in **Persian**, and is the non-technical source of truth a plugin is built from. It answers *what* the plugin must do and *why*, for a real set of consumers — never *how*. The manifest and every technical artifact (service/method names, event names, error codes, config keys) are derived **from** this document in a later step (`plugin-implementation-plan/SKILL.md`); this document never invents them itself.
 
-This is a review artifact for humans first, an AI second. Write it so a technical reader — human or model — can mechanically derive the manifest's services, events, error codes, and config keys from it without having to guess or invent a missing requirement. Precision of *behavior* is what makes that possible, not technical vocabulary.
+This is a review artifact for human readers and AI models equally. Write it so a technical reader — human or model — can mechanically derive the manifest's services, events, error codes, and config keys from it without having to guess or invent a missing requirement. Precision of *behavior* is what makes that possible, not technical vocabulary.
 
 ## The what-vs-how test
 
@@ -22,7 +22,7 @@ This test is the general rule; the per-section guidance below is just it applied
 
 ## Required opening note
 
-Every `requirements.md` starts with a short status block, matching existing precedent (see `pey.markdown` and `sync` plugins for real examples of the overall style, pre-dating this skill):
+Every `requirements.md` starts with a short status block:
 
 - Status, plugin version, Bonyan architecture version it targets, plugin type.
 - What this document is based on (upstream product/consumer needs, related repos).

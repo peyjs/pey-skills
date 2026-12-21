@@ -46,7 +46,7 @@ These verify that the real pieces connect correctly — not that any particular 
 A wiring check only proves components *can* talk; it does not prove a real journey produces the right result. For every journey the host app's product actually offers that spans more than one real plugin, write at least one scenario test: call the real services directly, in the same order and with the same data shape that journey would actually produce them, and assert the final business-meaningful outcome — not merely that no call threw.
 
 - Keep this list to the journeys that actually matter to the product (its critical paths), not every combination that is technically possible — a scenario suite that tries to cover everything becomes slow and brittle for no extra confidence, the same failure mode general testing guidance warns about for broad end-to-end suites.
-- A scenario test calls services the same way the shirazeh precedent does: directly, through the real bound `services` object, never by rendering a component or simulating a UI interaction.
+- A scenario test calls services directly, through the real bound `services` object, never by rendering a component or simulating a UI interaction.
 - When a scenario's real output depends on genuinely external I/O (network, a remote API), fake only that I/O — never the plugins producing or consuming it.
 
 ### What this suite deliberately does not cover

@@ -2,7 +2,7 @@
 
 For a repository that **is** a single plugin or adapter package — not a host app that assembles several of these into a running project. This covers plugin/adapter packages only; `pey-core` and `pey.webui` are each a singular, separately-governed piece of the framework itself with their own already-established conventions, not a repeated pattern this skill scaffolds — leave them alone.
 
-Real layout, matching every real plugin already in this ecosystem (`pey.markdown`, `pey.router`, `pey.storage`, `shirazeh.docs`, `shirazeh.http`, `shirazeh.prefs`, `sync`, and others — all of them, no exception):
+Real layout, matching established plugin precedent in this ecosystem:
 
 ```
 <package>/
